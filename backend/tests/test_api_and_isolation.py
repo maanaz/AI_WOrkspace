@@ -294,3 +294,32 @@ def test_auth_cache_key_isolated_and_invalidated_on_logout() -> None:
     assert _token_cache_key("tok-b") not in _auth_cache
     invalidate_auth_cache("tok-a")
     assert _token_cache_key("tok-a") not in _auth_cache
+
+
+@pytest.mark.parametrize(
+    "origin",
+    [
+        "https://ai-workspace-eyq.pages.dev",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+)
+def test_cors_preflight_for_login(origin: str) -> None:
+    client = TestClient(app)
+    resp = client.options(
+        "/api/v1/auth/login",
+        headers={
+            "Origin": origin,
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "Authorization, Content-Type",
+        },
+    )
+    assert resp.status_code == 200
+    assert resp.headers.get("access-control-allow-origin") == origin
+    assert resp.headers.get("access-control-allow-credentials") == "true"
+    allowed_methods = resp.headers.get("access-control-allow-methods", "")
+    for method in ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]:
+        assert method in allowed_methods
+    allowed_headers = resp.headers.get("access-control-allow-headers", "").lower()
+    assert "authorization" in allowed_headers
+    assert "content-type" in allowed_headers

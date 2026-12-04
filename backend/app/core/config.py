@@ -8,7 +8,7 @@ class Settings(BaseSettings):
 
     app_name: str = "AI Workspace API"
     app_env: str = "development"
-    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    cors_origins: str = "https://ai-workspace-eyq.pages.dev,http://localhost:5173,http://127.0.0.1:5173"
 
     # Groq LLM Configuration (never hardcode models in business logic)
     groq_api_key: str = ""
@@ -34,7 +34,21 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> List[str]:
-        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+        required_origins = [
+            "https://ai-workspace-eyq.pages.dev",
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+        ]
+        configured = [
+            origin.strip().rstrip("/")
+            for origin in self.cors_origins.split(",")
+            if origin.strip() and origin.strip() != "*"
+        ]
+        combined: List[str] = []
+        for origin in [*configured, *required_origins]:
+            if origin not in combined:
+                combined.append(origin)
+        return combined
 
 
 @lru_cache

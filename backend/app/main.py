@@ -34,15 +34,6 @@ app = FastAPI(
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=settings.cors_origin_list,
-    allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type"],
-)
-
-
 @app.middleware("http")
 async def timing_middleware(request: Request, call_next):
     t0 = time.perf_counter()
@@ -51,6 +42,16 @@ async def timing_middleware(request: Request, call_next):
     response.headers["X-Response-Time-Ms"] = f"{elapsed_ms:.1f}"
     logger.info("%s %s status=%d duration_ms=%.1f", request.method, request.url.path, response.status_code, elapsed_ms)
     return response
+
+
+# Register CORSMiddleware last so it is the outermost middleware wrapping all responses/preflights
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origin_list,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
+)
 
 
 app.include_router(auth.router)
