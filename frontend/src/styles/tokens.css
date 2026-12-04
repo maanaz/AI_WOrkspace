@@ -1,0 +1,60 @@
+/* =============================================================================
+ * AI WORKSPACE - ENGINEERING DESIGN SYSTEM TOKENS
+ * Inspired by Linear, GitHub Dark, VS Code, and Slack
+ * ============================================================================= */
+
+:root {
+  /* Surface Hierarchy (Layered Dark Neutrals) */
+  --bg-canvas: #090a0d;
+  --bg-sidebar: #0e1015;
+  --bg-surface: #13161d;
+  --bg-surface-elevated: #191d26;
+  --bg-surface-hover: #1f2430;
+  --bg-code: #0b0d11;
+
+  /* Borders (Subtle 1px hairlines) */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-focus: rgba(94, 106, 210, 0.65);
+
+  /* Typography */
+  --text-primary: #eef0f4;
+  --text-secondary: #9aa2b1;
+  --text-muted: #646c7d;
+  --text-inverse: #090a0d;
+
+  /* Brand & Semantic Accents */
+  --accent-primary: #5e6ad2;
+  --accent-primary-hover: #6f7bf0;
+  --accent-primary-soft: rgba(94, 106, 210, 0.14);
+
+  --status-success: #2ea043;
+  --status-success-soft: rgba(46, 160, 67, 0.15);
+  --status-warning: #d29922;
+  --status-warning-soft: rgba(210, 153, 34, 0.15);
+  --status-danger: #f85149;
+  --status-danger-soft: rgba(248, 81, 73, 0.15);
+  --status-info: #388bfd;
+  --status-info-soft: rgba(56, 139, 253, 0.15);
+
+  /* Employee Role Accents */
+  --agent-sarah: #8b5cf6;   /* Project Manager */
+  --agent-alex: #3b82f6;    /* Senior AI Engineer */
+  --agent-priya: #10b981;   /* ML Engineer */
+  --agent-daniel: #f59e0b;  /* Backend Engineer */
+  --agent-emma: #ef4444;    /* QA Engineer */
+  --agent-maya: #06b6d4;    /* Learning & Career Mentor */
+
+  /* Typography Scale */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Layout Dimensions */
+  --sidebar-width: 248px;
+  --topbar-height: 52px;
+}
